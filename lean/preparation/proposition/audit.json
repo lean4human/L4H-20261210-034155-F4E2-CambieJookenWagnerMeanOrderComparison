@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph of order one satisfies the hypotheses. Empty and disconnected graphs fall outside the connected graph domain.",
+      "clause": "domain",
+      "conclusion": "The connectivity antecedent applies to the single comparison between the averages for that same graph.",
+      "definitions": "A Mathlib SimpleGraph represents undirected loopless edges on the chosen vertices. Finite V and Nat.card V express finite graph order.",
+      "dependencies": "The graph and finiteness notions come from Mathlib. Every finite graph has a labeling by a small finite vertex type, and the two means are invariant under relabeling.",
+      "hypotheses": "The antecedent G.Connected includes nonemptiness of the vertex type along with connectivity, matching the manuscript assumption that n is at least one.",
+      "nonvacuity": "The one-vertex graph is connected and has both a one-vertex subtree and a connected singleton vertex set, so the domain has actual members.",
+      "quantifiers": "The source asks about every connected graph and Lean universally binds a vertex type, evidence of finiteness, and a simple graph on that type.",
+      "scope_and_credit": "The domain follows the finite graph setting of the introduction and Question 1.9 on page 3 of the 2026 arXiv v2 by Cambie, Jooken and Wagner.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is a tree subgraph of order one. The order sum runs from one to n, covering every possible tree order.",
+      "clause": "subtrees",
+      "conclusion": "Nat.card of the subtype gives s_k(G), with distinct tree edge choices on the same vertex set counted separately as required on page 1.",
+      "definitions": "The subtype of G.Subgraph retains the vertex set and edge relation, H.coe.IsTree requires a tree, and Nat.card H.verts is its number of vertices.",
+      "dependencies": "Mathlib subgraphs, IsTree and Nat.card supply the objects and counting predicate. No external result about the inequality is required for their definition.",
+      "hypotheses": "Subgraphs must use vertices and edges of G. The target uses the ambient finite vertex type and connected graph assumptions.",
+      "nonvacuity": "Every vertex supplies a singleton tree, so the collection of subtrees is nonempty and its total count is positive on the guarded domain.",
+      "quantifiers": "For each finite graph and each integer order k in the sum, every subgraph with a tree structure and exactly k vertices enters the count once.",
+      "scope_and_credit": "This is the tree-subgraph definition in the opening paragraph of section 1 and the definition of s_k immediately before Proposition 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one, both sums contain just the singleton count and evaluate to one. The upper limit includes trees spanning the graph.",
+      "clause": "subtree-mean",
+      "conclusion": "The resulting rational is precisely the sum of the vertex orders of all tree subgraphs divided by their number, as in section 2 on page 3.",
+      "definitions": "The count sum adds s_k(G) and the order sum adds k times s_k(G). The mean converts the two natural totals to rationals before division.",
+      "dependencies": "Finset.Icc with natural endpoints is inclusive. Nat.card counts each finite subtype, and division in the rationals implements exact averaging.",
+      "hypotheses": "The fixed finite connected graph has at least one vertex, hence the denominator includes the positive number of singleton subtrees.",
+      "nonvacuity": "The numerator and denominator are well-defined finite counts because a finite graph has finitely many subgraphs and each vertex yields a singleton tree.",
+      "quantifiers": "For each graph, the two sums range over all natural numbers k with one at most k and k at most the cardinality of the vertex type.",
+      "scope_and_credit": "The two moment formulas reproduce N(G), R(G) and mu(G) in section 2, first paragraph, of the cited version, with no additional extremal requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is excluded by Mathlib connectedness. Every singleton is connected and the full vertex set is connected under the graph hypothesis.",
+      "clause": "connected-sets",
+      "conclusion": "ConnectedSets denotes exactly the sets used for av(G) in the paragraph preceding Question 1.9, independently of the number of spanning trees on each set.",
+      "definitions": "G.induce S retains the edges of G with both endpoints in S. Its Connected predicate includes nonemptiness, and the subtype identifies one object per set.",
+      "dependencies": "Mathlib Set, SimpleGraph.induce and Connected give the vertex subset and induced graph semantics. The finite type instance is constructed from Finite V.",
+      "hypotheses": "Finiteness of V makes the collection finite. The source and the manuscript both require connected induced vertex sets, including singletons.",
+      "nonvacuity": "At least one vertex exists by G.Connected. Its singleton subset supplies an element of the subtype, ensuring a positive count.",
+      "quantifiers": "For every graph under consideration the subtype ranges over every vertex subset S satisfying connectedness of the graph induced on S.",
+      "scope_and_credit": "The connected-vertex-set definition is given on page 3, section 1, by the three paper authors. It keeps exactly one contribution for each support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton graph yields a mean of one. Connected singletons and the full connected vertex set contribute as legitimate supports at all positive orders.",
+      "clause": "connected-mean",
+      "conclusion": "The literal rational ratio is the total cardinality of connected induced subsets divided by their number, matching the source definition of av(G).",
+      "definitions": "Nat.card S.val measures |S|. Fintype.ofFinite enables summation over the finite subtype, and Nat.card of the subtype provides the denominator.",
+      "dependencies": "Fintype.ofFinite, Nat.card, finite sums and rational coercions come from Mathlib and implement enumeration-independent, exact finite averaging.",
+      "hypotheses": "The finite connected graph assumptions ensure a positive denominator through the singleton supports. The same graph is used for both averages.",
+      "nonvacuity": "The subtype is finite and contains at least one singleton for every admissible graph, so the rational division has its usual average meaning.",
+      "quantifiers": "The sum runs once over every element of ConnectedSets G for each finite ambient vertex type. It uses the cardinality of that element as a vertex set.",
+      "scope_and_credit": "This formalizes the average size of a connected vertex set defined in the paragraph immediately before Question 1.9 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trees satisfy equality as observed in the paper, including the one-vertex tree. The full graph class also permits cycles and distinct spanning trees on a support.",
+      "clause": "comparison",
+      "conclusion": "The Lean relation meanConnectedOrder G ≤ meanSubtreeOrder G is exactly the paper relation mu(G) ≥ av(G), with equality allowed.",
+      "definitions": "meanConnectedOrder and meanSubtreeOrder denote the two distinct, finite rational averages whose counted objects are audited in the preceding clauses.",
+      "dependencies": "The target imports Mathlib alone and builds both rational means explicitly. The existing upstream theorem can be cited separately for the negation of this proposition.",
+      "hypotheses": "The only guard on G in the proposition is G.Connected together with its finite vertex type. This supplies the nonemptiness required for both ratios.",
+      "nonvacuity": "Both denominators are positive for every admissible graph, and connected finite simple graphs such as the single-vertex graph give concrete instances.",
+      "quantifiers": "The universal binders and connectedness implication encompass every finite connected simple graph, exactly the scope of the question about every connected graph G.",
+      "scope_and_credit": "Question 1.9 is posed in section 1, page 3. The paper notes earlier allusions in references 7 and 8 and equality for trees. The archived TrureTuring result is later work.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91b2028ebda1212d7b8e57cdb391570364c56336751e5c8fa1a15284ff64e6a7",
+  "repository": "lean4human/L4H-20261210-034155-F4E2-CambieJookenWagnerMeanOrderComparison",
+  "reviewer_operation": "site-review-xo9mTYdYKieP7iG0spm3_WkGzE3U-XuEN0L0OyF7jB0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked arXiv:2508.20593v2 pages 1 and 3, the exact Question 1.9 sentence, the adjacent connected-set definition, the subtree moment formulas and the original frozen manuscript and target. Each mathematical obligation is represented by a literal source and Lean clause. The finite simple connected graph quantifier, both differently weighted averages, the singleton boundary and the non-strict comparison are present. Both decoded language versions preserve the same hypotheses and relation. The paper provides other extremal results and records this comparison as a question. The later archived fixed-graph refutation has its own credit and does not change the source classification.",
+  "source_digest": "93311a7aeef6198d49ed9cb4ccb7c8c5b6270dc7cdaf20c13275e3eaf4a6b618",
+  "target_id": "proposition"
+}
