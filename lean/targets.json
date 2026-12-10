@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-034155-F4E2-CambieJookenWagnerMeanOrderComparison",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is $\\mu(G)\\ge \\operatorname{av}(G)$ for every finite connected simple graph $G$?",
+          "title": "Comparing mean subtree order and mean connected-set order (Cambie–Jooken–Wagner, Question 1.9)",
+          "value": "The two means assign different weights to the same connected vertex sets. The question asks whether weighting each set by the number of its spanning trees always raises the average size or leaves it equal."
+        },
+        "zh": {
+          "statement": "任意有限连通简单图 $G$ 是否都满足 $\\mu(G)\\ge \\operatorname{av}(G)$？",
+          "title": "平均子树阶与连通顶点集平均大小的比较（Cambie–Jooken–Wagner，问题 1.9）",
+          "value": "两种平均值对同一批连通顶点集赋予不同的权重。问题询问，若按各顶点集所诱导子图的生成树数加权，所得平均大小是否总是至少与等权平均一样大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stijn Cambie",
+          "Jorik Jooken",
+          "Stephan Wagner"
+        ],
+        "locator": "arXiv:2508.20593v2, §1, Question 1.9 and the preceding definition of a connected vertex set, printed and PDF p. 3. §1, p. 1, definition of a subtree and of the counts by order. §2, p. 3, definition of the mean subtree order.",
+        "path": "README.md",
+        "prior_credit": "Cambie, Jooken and Wagner pose Question 1.9 and observe equality for trees. The later TrureTuring refutation uses a cycle with two attached paths and a triangle joined by a bridge. The archived construction credits Loning and ElonSG, and the cited Lean declaration certifies the refutation.",
+        "revision": "585bb510097a366c07c0a1001eaaf4adf1fb97eb",
+        "sha256": "93311a7aeef6198d49ed9cb4ccb7c8c5b6270dc7cdaf20c13275e3eaf4a6b618"
+      },
+      "state": "preparing",
+      "target_digest": "aaa49552cca4df2daf32d0ae183e9b232d9ff1aa1cc6d103f4886d98cd623ba9"
+    }
+  }
 }
