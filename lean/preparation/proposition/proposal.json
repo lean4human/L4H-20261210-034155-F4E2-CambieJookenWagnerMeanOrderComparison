@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite connected simple graph with $n=|V|\\ge 1$.",
+      "id": "domain",
+      "lean_fragment": "∀ (V : Type) (finiteV : Finite V) (G : SimpleGraph V),\n    G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subtree is a subgraph that is a tree. Its vertex and edge sets both matter, so distinct trees on the same vertices count separately. Let $s_k(G)$ be the number of subtrees with $k$ vertices.",
+      "id": "subtrees",
+      "lean_fragment": "{H : G.Subgraph // H.coe.IsTree ∧ Nat.card H.verts = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The mean subtree order is $\\mu(G)=\\frac{\\sum_{k=1}^{n}k\\,s_k(G)}{\\sum_{k=1}^{n}s_k(G)}$.",
+      "id": "subtree-mean",
+      "lean_fragment": "noncomputable def CambieJookenWagnerQ19.subtreeCount {V : Type} (G : SimpleGraph V)\n    (k : ℕ) : ℕ :=\n  Nat.card (CambieJookenWagnerQ19.SubtreesOfOrder G k)\n\nnoncomputable def CambieJookenWagnerQ19.totalSubtreeCount {V : Type} (G : SimpleGraph V) : ℕ :=\n  ∑ k ∈ Finset.Icc 1 (Nat.card V), CambieJookenWagnerQ19.subtreeCount G k\n\nnoncomputable def CambieJookenWagnerQ19.totalSubtreeOrder {V : Type} (G : SimpleGraph V) : ℕ :=\n  ∑ k ∈ Finset.Icc 1 (Nat.card V), k * CambieJookenWagnerQ19.subtreeCount G k\n\n/-- The mean vertex count over all tree subgraphs. -/\nnoncomputable def CambieJookenWagnerQ19.meanSubtreeOrder {V : Type} (G : SimpleGraph V) : ℚ :=\n  (CambieJookenWagnerQ19.totalSubtreeOrder G : ℚ) /\n    (CambieJookenWagnerQ19.totalSubtreeCount G : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal C(G)=\\{S\\subseteq V : G[S]\\text{ is connected}\\}$.",
+      "id": "connected-sets",
+      "lean_fragment": "{S : Set V // (G.induce S).Connected}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each nonempty connected vertex set is counted once, and its mean size is $\\operatorname{av}(G)=\\frac{\\sum_{S\\in\\mathcal C(G)} |S|}{|\\mathcal C(G)|}$.",
+      "id": "connected-mean",
+      "lean_fragment": "noncomputable def CambieJookenWagnerQ19.meanConnectedOrder {V : Type} [Finite V]\n    (G : SimpleGraph V) : ℚ := by\n  letI : Fintype (CambieJookenWagnerQ19.ConnectedSets G) := Fintype.ofFinite _\n  exact (↑(∑ S : CambieJookenWagnerQ19.ConnectedSets G, Nat.card S.val) : ℚ) /\n    (Nat.card (CambieJookenWagnerQ19.ConnectedSets G) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\mu(G)\\ge \\operatorname{av}(G)$ for every finite connected simple graph $G$?",
+      "id": "comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) (finiteV : Finite V) (G : SimpleGraph V),\n    G.Connected →\n      @CambieJookenWagnerQ19.meanConnectedOrder V finiteV G ≤\n        CambieJookenWagnerQ19.meanSubtreeOrder G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-585bb510097a366c07c0a1001eaaf4adf1fb97eb",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the entire universal comparison using actual tree subgraphs counted by order and connected induced vertex sets counted once. Exact rational averages give a proposition that accepts either a proof or a refutation of the original question.",
+      "credit": "Stijn Cambie, Jorik Jooken and Stephan Wagner explicitly pose Question 1.9 in arXiv:2508.20593v2, page 3, and acknowledge earlier allusions in references 7 and 8. The archived TrureTuring counterexample credits Loning and ElonSG for the construction and counting work and records the contributors to its Lean implementation.",
+      "motivation": "The two averages agree on trees because each connected vertex set supports a unique tree. On general connected graphs the spanning-tree multiplicity reweights the vertex sets, and the question asks whether that reweighting always raises or preserves their mean size. The paper points out that a positive answer would give another proof of the path minimum.",
+      "statement": "Is $\\mu(G)\\ge \\operatorname{av}(G)$ for every finite connected simple graph $G$?",
+      "title": "Comparing mean subtree order and mean connected-set order (Cambie–Jooken–Wagner, Question 1.9)"
+    },
+    "zh": {
+      "contribution": "冻结命题完整表达原文的全称比较，分别按顶点数计数实际树子图以及每个连通诱导顶点集，并用精确有理数定义两个平均值。由此可提交原命题的证明或否证。",
+      "credit": "Stijn Cambie、Jorik Jooken 与 Stephan Wagner 在 arXiv:2508.20593v2 第3页明确提出问题1.9，并提到参考文献7和8曾涉及该问题。TrureTuring 档案将后续反例构造与计数归功于 Loning 和 ElonSG，并登记了 Lean 实现贡献者。",
+      "motivation": "对于树，每个连通顶点集恰有一棵生成树，因此两种平均值相等。对一般连通图，按生成树数量加权可能改变平均顶点数。论文指出，若该比较恒成立，即可结合已有的连通顶点集平均大小下界另证路径的极小性。",
+      "statement": "任意有限连通简单图 $G$ 是否都满足 $\\mu(G)\\ge \\operatorname{av}(G)$？",
+      "title": "平均子树阶与连通顶点集平均大小的比较（Cambie–Jooken–Wagner，问题 1.9）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-034155-F4E2-CambieJookenWagnerMeanOrderComparison",
+  "review_scope": {
+    "boundary_cases": "The one-vertex graph is admissible, yielding both means equal to one. Each connected induced set is nonempty, and each spanning tree has order at most the graph order. Trees yield equality as the paper observes.",
+    "correspondence": {
+      "conclusion": "Both ratios are represented exactly over the rationals. The target comparison places the connected-set mean below or equal to the subtree mean, faithfully retaining the question’s inequality and direction.",
+      "correspondence": "The six anchored clauses cover graph domain, tree objects and their moment average, connected vertex sets and their average, and the universal inequality. The decoded English and Chinese formulas agree with these objects.",
+      "definitions": "Section 1, page 1, defines a subtree as any tree subgraph and s_k by vertex order. Section 2, page 3, gives the ratio of the two subtree moments. The connected-set average on page 3 counts each connected induced vertex support once.",
+      "hypotheses": "The finite connected simple graph setting is expressed by universal vertex type and Finite V arguments, SimpleGraph V and the G.Connected antecedent. Connectedness entails nonempty vertices.",
+      "reviewer": "site-review-xo9mTYdYKieP7iG0spm3_WkGzE3U-XuEN0L0OyF7jB0",
+      "scope": "The target concerns Question 1.9 in full. Other comparisons and extremal questions in sections 1, 3 and 5 have their own coordinates. The subsequent certified counterexample is credited separately from the source question.",
+      "source_statement": "Section 1, page 3, Question 1.9 asks whether the mean subtree order is at least the average connected vertex set size for every connected graph. The source defines connected sets in the preceding paragraph."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own counting and averaging objects. The previously registered TrureTuring disproof is separate from source admission, with its pinned import and definition correspondence subject to server and proof-repository CI checks.",
+    "domains": "Vertices range over finite types and graphs are simple, undirected, and connected. Subtree orders range over the inclusive natural interval from one to the vertex cardinality. The means are exact rationals.",
+    "nonvacuity": "Every connected graph has at least one vertex. Singleton tree subgraphs and singleton connected induced vertex sets exist, so both finite counting denominators are strictly positive.",
+    "preparer": "site-publication-585bb510097a366c07c0a1001eaaf4adf1fb97eb",
+    "reviewer": "site-review-xo9mTYdYKieP7iG0spm3_WkGzE3U-XuEN0L0OyF7jB0",
+    "source_sha256": "93311a7aeef6198d49ed9cb4ccb7c8c5b6270dc7cdaf20c13275e3eaf4a6b618",
+    "target_digest": "aaa49552cca4df2daf32d0ae183e9b232d9ff1aa1cc6d103f4886d98cd623ba9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stijn Cambie",
+      "Jorik Jooken",
+      "Stephan Wagner"
+    ],
+    "locator": "arXiv:2508.20593v2, §1, Question 1.9 and the preceding definition of a connected vertex set, printed and PDF p. 3. §1, p. 1, definition of a subtree and of the counts by order. §2, p. 3, definition of the mean subtree order.",
+    "path": "README.md",
+    "prior_credit": "Cambie, Jooken and Wagner pose Question 1.9 and observe equality for trees. The later TrureTuring refutation uses a cycle with two attached paths and a triangle joined by a bridge. The archived construction credits Loning and ElonSG, and the cited Lean declaration certifies the refutation.",
+    "revision": "585bb510097a366c07c0a1001eaaf4adf1fb97eb",
+    "sha256": "93311a7aeef6198d49ed9cb4ccb7c8c5b6270dc7cdaf20c13275e3eaf4a6b618"
+  },
+  "source_digest": "93311a7aeef6198d49ed9cb4ccb7c8c5b6270dc7cdaf20c13275e3eaf4a6b618",
+  "sources": {
+    "README.md": {
+      "sha256": "93311a7aeef6198d49ed9cb4ccb7c8c5b6270dc7cdaf20c13275e3eaf4a6b618"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Tree subgraphs of order `k`, with both vertices and edges retained. -/\nabbrev CambieJookenWagnerQ19.SubtreesOfOrder {V : Type} (G : SimpleGraph V) (k : ℕ) :=\n  {H : G.Subgraph // H.coe.IsTree ∧ Nat.card H.verts = k}\n\nnoncomputable def CambieJookenWagnerQ19.subtreeCount {V : Type} (G : SimpleGraph V)\n    (k : ℕ) : ℕ :=\n  Nat.card (CambieJookenWagnerQ19.SubtreesOfOrder G k)\n\nnoncomputable def CambieJookenWagnerQ19.totalSubtreeCount {V : Type} (G : SimpleGraph V) : ℕ :=\n  ∑ k ∈ Finset.Icc 1 (Nat.card V), CambieJookenWagnerQ19.subtreeCount G k\n\nnoncomputable def CambieJookenWagnerQ19.totalSubtreeOrder {V : Type} (G : SimpleGraph V) : ℕ :=\n  ∑ k ∈ Finset.Icc 1 (Nat.card V), k * CambieJookenWagnerQ19.subtreeCount G k\n\n/-- The mean vertex count over all tree subgraphs. -/\nnoncomputable def CambieJookenWagnerQ19.meanSubtreeOrder {V : Type} (G : SimpleGraph V) : ℚ :=\n  (CambieJookenWagnerQ19.totalSubtreeOrder G : ℚ) /\n    (CambieJookenWagnerQ19.totalSubtreeCount G : ℚ)\n\n/-- Vertex sets that induce a connected graph. -/\nabbrev CambieJookenWagnerQ19.ConnectedSets {V : Type} (G : SimpleGraph V) :=\n  {S : Set V // (G.induce S).Connected}\n\n/-- The mean size of a connected induced vertex set. -/\nnoncomputable def CambieJookenWagnerQ19.meanConnectedOrder {V : Type} [Finite V]\n    (G : SimpleGraph V) : ℚ := by\n  letI : Fintype (CambieJookenWagnerQ19.ConnectedSets G) := Fintype.ofFinite _\n  exact (↑(∑ S : CambieJookenWagnerQ19.ConnectedSets G, Nat.card S.val) : ℚ) /\n    (Nat.card (CambieJookenWagnerQ19.ConnectedSets G) : ℚ)\n\n/-- Question 1.9 of Cambie, Jooken and Wagner. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) (finiteV : Finite V) (G : SimpleGraph V),\n    G.Connected →\n      @CambieJookenWagnerQ19.meanConnectedOrder V finiteV G ≤\n        CambieJookenWagnerQ19.meanSubtreeOrder G\n",
+    "state": "preparing",
+    "target_digest": "aaa49552cca4df2daf32d0ae183e9b232d9ff1aa1cc6d103f4886d98cd623ba9"
+  },
+  "target_id": "proposition"
+}

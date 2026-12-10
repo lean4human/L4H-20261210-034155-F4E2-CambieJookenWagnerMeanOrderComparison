@@ -24,6 +24,30 @@
           "value": "两种平均值对同一批连通顶点集赋予不同的权重。问题询问，若按各顶点集所诱导子图的生成树数加权，所得平均大小是否总是至少与等权平均一样大。"
         }
       },
+      "review": {
+        "boundary_cases": "The one-vertex graph is admissible, yielding both means equal to one. Each connected induced set is nonempty, and each spanning tree has order at most the graph order. Trees yield equality as the paper observes.",
+        "correspondence": {
+          "conclusion": "Both ratios are represented exactly over the rationals. The target comparison places the connected-set mean below or equal to the subtree mean, faithfully retaining the question’s inequality and direction.",
+          "correspondence": "The six anchored clauses cover graph domain, tree objects and their moment average, connected vertex sets and their average, and the universal inequality. The decoded English and Chinese formulas agree with these objects.",
+          "definitions": "Section 1, page 1, defines a subtree as any tree subgraph and s_k by vertex order. Section 2, page 3, gives the ratio of the two subtree moments. The connected-set average on page 3 counts each connected induced vertex support once.",
+          "hypotheses": "The finite connected simple graph setting is expressed by universal vertex type and Finite V arguments, SimpleGraph V and the G.Connected antecedent. Connectedness entails nonempty vertices.",
+          "reviewer": "site-review-xo9mTYdYKieP7iG0spm3_WkGzE3U-XuEN0L0OyF7jB0",
+          "scope": "The target concerns Question 1.9 in full. Other comparisons and extremal questions in sections 1, 3 and 5 have their own coordinates. The subsequent certified counterexample is credited separately from the source question.",
+          "source_statement": "Section 1, page 3, Question 1.9 asks whether the mean subtree order is at least the average connected vertex set size for every connected graph. The source defines connected sets in the preceding paragraph."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own counting and averaging objects. The previously registered TrureTuring disproof is separate from source admission, with its pinned import and definition correspondence subject to server and proof-repository CI checks.",
+        "domains": "Vertices range over finite types and graphs are simple, undirected, and connected. Subtree orders range over the inclusive natural interval from one to the vertex cardinality. The means are exact rationals.",
+        "evidence": {
+          "audit_sha256": "a363fa25400802d31c1ff267986cef4e2e53364af49d9733d0d4835b7dd185c1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91b2028ebda1212d7b8e57cdb391570364c56336751e5c8fa1a15284ff64e6a7"
+        },
+        "nonvacuity": "Every connected graph has at least one vertex. Singleton tree subgraphs and singleton connected induced vertex sets exist, so both finite counting denominators are strictly positive.",
+        "preparer": "site-publication-585bb510097a366c07c0a1001eaaf4adf1fb97eb",
+        "reviewer": "site-review-xo9mTYdYKieP7iG0spm3_WkGzE3U-XuEN0L0OyF7jB0",
+        "source_sha256": "93311a7aeef6198d49ed9cb4ccb7c8c5b6270dc7cdaf20c13275e3eaf4a6b618",
+        "target_digest": "aaa49552cca4df2daf32d0ae183e9b232d9ff1aa1cc6d103f4886d98cd623ba9"
+      },
       "source": {
         "authors": [
           "Stijn Cambie",
@@ -36,7 +60,7 @@
         "revision": "585bb510097a366c07c0a1001eaaf4adf1fb97eb",
         "sha256": "93311a7aeef6198d49ed9cb4ccb7c8c5b6270dc7cdaf20c13275e3eaf4a6b618"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aaa49552cca4df2daf32d0ae183e9b232d9ff1aa1cc6d103f4886d98cd623ba9"
     }
   }
